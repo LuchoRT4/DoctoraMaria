@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Dashboard | Dra. María</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="nav-icon active" id="icon-dash" onclick="showSection('dashboard', this)">🏥</div>
+            <div class="nav-icon" id="icon-inbox" onclick="showSection('inbox', this)">📩</div>
+            <div class="nav-icon" id="icon-lab" onclick="showSection('lab', this)">🔬</div>
+        </nav>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="user-pill">
+                    <span class="dot pulse"></span>
+                    <strong>Dra. María - Turno de Cumpleaños 🎂</strong>
+                </div>
+                <div id="current-date">-- de marzo de 2026</div>
+            </header>
+
+            <div id="dashboard-section" class="view-section">
+                <div class="grid-layout">
+                    <section class="card">
+                        <h2 class="card-title">Monitor de Constantes 💓</h2>
+                        <div class="ekg-box">
+                            <canvas id="ekg-chart"></canvas>
+                        </div>
+                        <div class="stats-grid">
+                            <p class="stat-main">BPM: <span id="bpm-val">118</span></p>
+                            <p class="stat-sub">Estado: <span class="text-cyan">Altamente Enamorado</span></p>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="card-title">Escáner de Rayos X 🩻</h2>
+                        <div class="x-ray-screen" id="xray-screen">
+                            <div class="scanner-bar"></div>
+                            <p id="xray-result">Escaneando sentimientos...</p>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <h2 class="card-title">Botiquín de Insumos 🩹</h2>
+                        <div class="kit-grid">
+                            <button class="pill" onclick="triggerAlert('vitamins')">Vitamina L</button>
+                            <button class="pill" onclick="triggerAlert('rest')">Orden de Reposo</button>
+                            <button class="pill" onclick="triggerAlert('coffee')">Ticket de Café</button>
+                            <button class="pill" onclick="triggerAlert('hugs')">Abrazos SOS</button>
+                        </div>
+                    </section>
+
+                    <section class="card dark-card">
+                        <h2 class="card-title" style="color: var(--cyan)">Memo de Dirección 📝</h2>
+                        <div class="typewriter">
+                            <p id="typed-text"></p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <div id="inbox-section" class="view-section hidden">
+                <div class="card text-center message-box-center">
+                    <h2 class="card-title">Dispensador de Oxitocina 💊</h2>
+                    <p class="subtitle">Presiona para una dosis de felicidad inmediata</p>
+                    <div class="message-display" id="love-message-display">
+                        "Haz clic para recetar un mensaje..."
+                    </div>
+                    <button class="btn-main" onclick="generateLoveMessage()">Recetar Nueva Dosis</button>
+                </div>
+            </div>
+
+            <div id="lab-section" class="view-section hidden">
+                <h2 class="card-title">Análisis de Tejido Emocional 🔬</h2>
+                <div class="microscope-area" id="microscope-area">
+                    <div class="cell" onmouseover="showCellMessage('Tu vocación es el reflejo de tu gran corazón.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Analizando... Detectada una mujer increíblemente fuerte.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Muestra de amor puro: 100% compatible con mi vida.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tu inteligencia es la medicina que más admiro.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('En esta célula se guarda nuestro primer recuerdo.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Diagnóstico: Eres la luz de mis días más oscuros.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tejido emocional: Formado por tu dulzura.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tu sonrisa es el tratamiento más efectivo.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Estructura molecular: 100% Dra. Brillante.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Gracias por cuidar al mundo con tanto amor.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Eres la residente de honor en mis sueños.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Análisis de ADN: Bondad infinita detectada.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tu mirada sana cualquier tristeza.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Inyección de felicidad: Activada al verte.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Eres el componente vital de mi sistema.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Estaré contigo en cada guardia de la vida.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tu pasión por la medicina me inspira.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Eres mi constante favorita.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Resultado: No hay nadie como tú, María.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Célula de gratitud por tenerte a mi lado.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Tu valentía ante los retos es admirable.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Prescripción: Millones de besos para ti.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Eres la pieza perfecta de mi rompecabezas.')"></div>
+                    <div class="cell" onmouseover="showCellMessage('Feliz cumpleaños a mi doctora favorita.')"></div>
+                    
+                    <div id="microscope-lens"></div>
+                    <div id="cell-info-popup">Analizando muestra...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeOverlay()">
+        <div class="overlay-content">
+            <h1 id="overlay-title"></h1>
+            <div id="overlay-body"></div>
+            <button class="close-btn">Cerrar Reporte</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
